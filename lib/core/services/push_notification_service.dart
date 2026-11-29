@@ -55,8 +55,21 @@ class PushNotificationService {
     FirebaseMessaging.onMessageOpenedApp.listen(_handleTap);
 
     // App launched from a terminated state by tapping a notification.
-    final initial = await messaging.getInitialMessage();
-    if (initial != null) _handleTap(initial);
+    // Never await this before runApp: on iOS with the UIScene lifecycle
+    // getInitialMessage() can stay pending forever, which left the app on a
+    // white launch screen (App Review rejection, build 8).
+    unawaited(_checkInitialMessage(messaging));
+  }
+
+  static Future<void> _checkInitialMessage(FirebaseMessaging messaging) async {
+    try {
+      final initial = await messaging
+          .getInitialMessage()
+          .timeout(const Duration(seconds: 5));
+      if (initial != null) _handleTap(initial);
+    } catch (e) {
+      debugPrint('Push: getInitialMessage skipped: $e');
+    }
   }
 
   static void attachRouter(GoRouter router) {

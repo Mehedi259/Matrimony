@@ -20,8 +20,14 @@ void main() async {
   // Enable global screenshot and screen recording protection across the entire app
   await ScreenProtectionService.init();
   
-  // Push notifications (Firebase Cloud Messaging)
-  await PushNotificationService.initialize();
+  // Push notifications (Firebase Cloud Messaging). Bounded so a stuck native
+  // call can never keep the app on a blank launch screen.
+  try {
+    await PushNotificationService.initialize()
+        .timeout(const Duration(seconds: 8));
+  } catch (e) {
+    debugPrint('Push init skipped: $e');
+  }
 
   // Initialize AuthProvider and check authentication state
   final authProvider = AuthProvider();
