@@ -42,22 +42,6 @@ class WelcomeScreen extends StatelessWidget {
                   ).animate()
                       .fadeIn(duration: 600.ms, delay: 400.ms)
                       .slideX(begin: -0.2, end: 0, curve: Curves.easeOut),
-                  const SizedBox(height: 16),
-                  SocialAuthButton(
-                    text: 'Sign up with Google',
-                    icon: Image.network('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/240px-Google_%22G%22_logo.svg.png', height: 24, width: 24, errorBuilder: (context, error, stackTrace) => const Icon(Icons.g_mobiledata, color: Colors.blue, size: 24)),
-                    onPressed: () {},
-                  ).animate()
-                      .fadeIn(duration: 600.ms, delay: 500.ms)
-                      .slideX(begin: -0.2, end: 0, curve: Curves.easeOut),
-                  const SizedBox(height: 16),
-                  SocialAuthButton(
-                    text: 'Sign up with Apple',
-                    icon: const Icon(Icons.apple, color: Colors.black),
-                    onPressed: () {},
-                  ).animate()
-                      .fadeIn(duration: 600.ms, delay: 600.ms)
-                      .slideX(begin: -0.2, end: 0, curve: Curves.easeOut),
                   const SizedBox(height: 24),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
