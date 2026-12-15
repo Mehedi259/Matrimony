@@ -159,8 +159,9 @@ class _SubscriptionPlansViewState extends State<SubscriptionPlansView> {
           onTap: plan == 'annual' || p.isBusy ? null : () => p.buy(IapProducts.annual),
         ),
         const SizedBox(height: 20),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        Wrap(
+          alignment: WrapAlignment.center,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             TextButton(
               onPressed: p.isBusy ? null : p.restore,

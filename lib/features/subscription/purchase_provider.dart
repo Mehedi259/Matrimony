@@ -30,15 +30,22 @@ class SubscriptionStatus {
     this.bonusRequests = 0,
   });
 
-  factory SubscriptionStatus.fromJson(Map<String, dynamic> json) =>
-      SubscriptionStatus(
-        plan: (json['subscription_plan'] ?? 'free').toString(),
-        end: DateTime.tryParse(json['subscription_end']?.toString() ?? ''),
+  factory SubscriptionStatus.fromJson(Map<String, dynamic> json) {
+    final end = DateTime.tryParse(json['subscription_end']?.toString() ?? '');
+    var plan = (json['subscription_plan'] ?? 'free').toString();
+    // A paid plan whose end date has passed is no longer active.
+    if (plan != 'free' && end != null && end.isBefore(DateTime.now())) {
+      plan = 'free';
+    }
+    return SubscriptionStatus(
+        plan: plan,
+        end: end,
         autoRenewing: json['auto_renewing'] == true,
         storePlatform: json['store_platform']?.toString(),
         productId: json['product_id']?.toString(),
         bonusRequests: (json['bonus_requests'] as num?)?.toInt() ?? 0,
       );
+  }
 
   bool get isPaid => plan == 'monthly' || plan == 'annual';
 }

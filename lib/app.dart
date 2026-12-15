@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'core/widgets/ipad_window_inset.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -434,6 +435,8 @@ class _MatrimonyAppState extends State<MatrimonyApp> with WidgetsBindingObserver
           routeInformationParser: _router.routeInformationParser,
           routerDelegate: _router.routerDelegate,
           debugShowCheckedModeBanner: false,
+          builder: (context, child) =>
+              IPadWindowInset(child: child ?? const SizedBox.shrink()),
         );
       },
     );
